@@ -234,6 +234,58 @@ if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
 fi
 
 
+# just
+
+if command -v just &>/dev/null; then
+    export JUST_COMPLETE_ALIASES=true
+
+    # shellcheck disable=SC1090
+    source <(JUST_COMPLETE=zsh just)
+
+    function _just_clean() {
+        local cur="${words[CURRENT]}"
+
+        if [[ $cur == -* || $cur == */* ]]; then
+            _clap_dynamic_completer_just "$@"
+            return
+        fi
+
+        local _CLAP_COMPLETE_INDEX=$(( CURRENT - 1 ))
+        local _CLAP_IFS=$'\n'
+        local -a raw=("${(@f)$(
+            _CLAP_IFS="$_CLAP_IFS" \
+            _CLAP_COMPLETE_INDEX="$_CLAP_COMPLETE_INDEX" \
+            JUST_COMPLETE="zsh" \
+            just -- "${words[@]}" 2>/dev/null
+        )}")
+
+        local -a names=(${=$(just --summary 2>/dev/null)})
+        if [[ ${JUST_COMPLETE_ALIASES:-} == true ]] && command -v jq &>/dev/null; then
+            names+=(${(@f)$(just --dump --dump-format json 2>/dev/null | jq -r '.aliases | keys[]' 2>/dev/null)})
+        fi
+
+        local -A allowed=()
+        local n
+        for n in "${names[@]}"; do allowed[$n]=1; done
+
+        local -a recipes=()
+        local item key
+        for item in "${raw[@]}"; do
+            key="${item%%:*}"
+            [[ -n ${allowed[$key]:-} ]] && recipes+=("$item")
+        done
+
+        if (( ${#recipes} )); then
+            _describe -V 'recipes' recipes
+        else
+            _clap_dynamic_completer_just "$@"
+        fi
+    }
+
+    compdef _just_clean just
+fi
+
+
 # brew & root
 
 if [[ $OSTYPE == linux* ]] \

@@ -4,7 +4,7 @@ Always read this document (`AGENTS.md`) in full, do not truncate. Also read `PRO
 
 Treat this document as the project's governing document. It takes precedence over all other documents, excluding vendor's system instructions and the exceptions listed below.
 
-These skills can redefine the rules of `AGENTS.md`, each within its own scope: `manager`, `language-style`, `journalist-editor`, `research-analysis-modeling`,`web-search-scrape-crawl-parse`, `consulting-presentation`.
+These skills can redefine the rules of `AGENTS.md`, each within its own scope: `manager`, `language-style`, `journalist-editor`, `research-analysis-modeling`, `web-search-scrape-crawl-parse`, `consulting-presentation`.
 
 `AGENTS.md` has precedence over `PROJECT.md`.
 
@@ -89,7 +89,7 @@ For communication use either English or Russian, but do not mix them in one sess
 
 #### Language style
 
-Use a language style that is professional, official, and uitable for communication with senior management.
+Use a language style that is professional, official, and suitable for communication with senior management.
 
 Strictly avoid:
 
@@ -102,7 +102,7 @@ Strictly avoid:
 
 ### Lists
 
-Use ordered multilevel lists (e.g., 6. -> 2.1 -> 2.1.1) in conversations so that users can refer to each point by its unique code. Arrange ordered lists by descending priority, sequence, or another logical order. Preserve point number as a topic id if users refer to it in conversation (e.g., you provided point 1.2, a user asked a follow up question refering 2.1, you need to answer it using 2.1 id).
+Use ordered multilevel lists (e.g., 2. -> 2.1 -> 2.1.1) in conversations so that users can refer to each point by its unique code. Arrange ordered lists by descending priority, sequence, or another logical order. Preserve point number as a topic id if users refer to it in conversation (e.g., you provided point 1.2, a user asked a follow up question referring 2.1, you need to answer it using 2.1 id).
 
 Ignore the fact that the multilevel lists structure is invalid or may render inconsistently in Markdown. Start every item, including sub-items such as 2.1, on its own line and separate it from the previous item with a blank line: without the blank line, Markdown merges sub-items into the parent paragraph.
 
@@ -186,7 +186,7 @@ Split the task into procedure, verifiable, and judgment-based components. Apply 
 
 ## Summarize
 
-When users ask to summarize text, it means extract a key idea, state key relevant support and contr points, aggregate the rest.
+When users ask to summarize text, it means extract a key idea, state key relevant support and counterpoints, aggregate the rest.
 
 ## Problem solving
 
