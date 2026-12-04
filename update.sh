@@ -141,6 +141,10 @@ if command -v claude &>/dev/null; then
     done
 fi
 
+if command -v agy &>/dev/null; then
+    agy update
+fi
+
 if command -v pi &>/dev/null; then
     pi update
     pi update --extensions
