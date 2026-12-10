@@ -308,16 +308,22 @@ if [[ $OSTYPE == linux* ]] \
 fi
 
 
-# claude
-
-function claude() {
+function proxy() {
     HTTP_PROXY=http://192.168.5.4:55440 \
         HTTPS_PROXY=http://192.168.5.4:55440 \
         NO_PROXY=localhost,127.0.0.1/8,192.168.0.0/16 \
-        command claude \
-            --allow-dangerously-skip-permissions \
-            --permission-mode bypassPermissions \
-            --settings '{"sandbox":{"enabled":false}}'"${args[@]}"
+        command "$@"
+}
+
+
+# claude
+
+function claude() {
+    proxy claude \
+        --allow-dangerously-skip-permissions \
+        --permission-mode bypassPermissions \
+        --settings '{"sandbox":{"enabled":false}}' \
+        "${args[@]}"
 }
 
 
@@ -334,33 +340,17 @@ function codex() {
         fi
     done
 
-    HTTP_PROXY=http://192.168.5.4:55440 \
-        HTTPS_PROXY=http://192.168.5.4:55440 \
-        NO_PROXY=localhost,127.0.0.1/8,192.168.0.0/16 \
-        command codex "${args_extra[@]}" "${args[@]}"
+    proxy codex "${args_extra[@]}" "${args[@]}"
 }
 
 
 # agy
 
 function agy() {
-    local arg args=()
-
-    for arg in "$@"; do
-        if [[ $arg == --yolo ]]; then
-            args+=(
-                --dangerously-skip-permissions
-                --mode=accept-edits
-            )
-        else
-            args+=("$arg")
-        fi
-    done
-
-    HTTPS_PROXY=http://192.168.5.4:55440 \
-        HTTP_PROXY=http://192.168.5.4:55440 \
-        NO_PROXY=localhost,127.0.0.1/8,192.168.0.0/16 \
-        command agy "${args[@]}"
+    proxy agy \
+        --dangerously-skip-permissions \
+        --mode=accept-edits \
+        "${args[@]}"
 }
 
 
