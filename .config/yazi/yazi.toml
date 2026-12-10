@@ -1,6 +1,6 @@
 [opener]
 glow = [
-    { run = 'glow -t -w 120 "$1"', block = true, desc = "Glow", for = "unix" },
+    { run = 'glow -t -w 120 -- %s1', block = true, desc = "Glow", for = "unix" },
 ]
 
 [open]
