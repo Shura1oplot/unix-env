@@ -458,7 +458,3 @@ function remind() {
 
 
 # THIS LINE MUST BE THE LAST IN THE FILE
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/alexandergordeev/.local/bin:$PATH"

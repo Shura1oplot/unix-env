@@ -8,6 +8,8 @@ THIS_SCRIPT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 
 source "$THIS_SCRIPT_DIR/.env"
 
+export PATH="$PATH:$HOME/.local/bin"
+
 if ! command -v uv &>/dev/null; then
     curl -LsSf https://astral.sh/uv/install.sh | sh
 fi
