@@ -8,6 +8,6 @@ THIS_SCRIPT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 
 source "$THIS_SCRIPT_DIR/.env"
 
-brew install fnm
+brew install --yes fnm
 
 fnm install "$NODE_VERSION"
