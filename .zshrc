@@ -309,9 +309,9 @@ fi
 
 
 function proxy() {
-    HTTP_PROXY=http://192.168.5.4:55440 \
-        HTTPS_PROXY=http://192.168.5.4:55440 \
-        NO_PROXY=localhost,127.0.0.1/8,192.168.0.0/16 \
+    HTTP_PROXY=$LLM_HTTP_PROXY \
+        HTTPS_PROXY=$LLM_HTTPS_PROXY \
+        NO_PROXY=$LLM_NO_PROXY \
         command "$@"
 }
 

@@ -202,6 +202,10 @@ export CLAUDE_CODE_DISABLE_ARTIFACT=1
 export CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1
 
 
+export LLM_HTTP_PROXY=http://192.168.5.4:55440
+export LLM_HTTPS_PROXY="$LLM_HTTP_PROXY"
+export LLM_NO_PROXY=localhost,127.0.0.1/8,192.168.0.0/16
+
 # there must not be default values
 
 unset HTTPS_PROXY
