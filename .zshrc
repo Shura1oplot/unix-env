@@ -307,14 +307,18 @@ if [[ $OSTYPE == linux* ]] \
     }
 fi
 
-
-function proxy() {
-    HTTP_PROXY=$LLM_HTTP_PROXY \
-        HTTPS_PROXY=$LLM_HTTPS_PROXY \
-        NO_PROXY=$LLM_NO_PROXY \
+if [[ $OSTYPE == darwin* ]]; then
+    function proxy() {
+        HTTP_PROXY=$LLM_HTTP_PROXY \
+            HTTPS_PROXY=$LLM_HTTPS_PROXY \
+            NO_PROXY=$LLM_NO_PROXY \
+            command "$@"
+    }
+else
+    function proxy() {
         command "$@"
-}
-
+    }
+fi
 
 # claude
 
