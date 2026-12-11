@@ -183,10 +183,6 @@ if command -v agent-browser &>/dev/null; then
 fi
 
 
-"$THIS_SCRIPT_DIR/sync-agent-env.sh"
-"$THIS_SCRIPT_DIR/patch-shell-snapshot.sh"
-
-
 echo "./update.sh done!"
 
 
