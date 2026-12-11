@@ -350,7 +350,7 @@ function agy() {
     proxy agy \
         --dangerously-skip-permissions \
         --mode=accept-edits \
-        "${args[@]}"
+        "$@"
 }
 
 
