@@ -245,8 +245,8 @@ Forbidden:
 
 Hints:
 
-- For CLI arguments, validate `argparse.Namespace` values with `pydantic.BaseModel.model_validate` to avoid `basedpyright` typing warnings.
-- If `reportUnusedCallResult` is intended, add `_ = ...`.
+- Validate `argparse.Namespace` values with `pydantic.BaseModel.model_validate`.
+- Assign intentionally unused call results to `_`.
 - Use `pydantic-settings` if relevant.
 - Use `tqdm` and colored logs for interactive scripts when output is sent to a TTY.
 
@@ -268,7 +268,9 @@ Shell:
 
 - Python 3.13.
 - Use `uv` to manage libraries.
-- Use `ruff` and `basedpyright`.
+- Use `ruff` and Pyrefly.
+- Configure Pyrefly with `pyrefly init --non-interactive` in new Python projects.
+- Run `pyrefly check --min-severity warn` from the project root.
 
 #### JavaScript, TypeScript
 
