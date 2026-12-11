@@ -340,7 +340,7 @@ function codex() {
         fi
     done
 
-    proxy codex "${args_extra[@]}" "${args[@]}"
+    command codex "${args_extra[@]}" "${args[@]}"
 }
 
 
