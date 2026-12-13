@@ -327,7 +327,7 @@ function claude() {
         --allow-dangerously-skip-permissions \
         --permission-mode bypassPermissions \
         --settings '{"sandbox":{"enabled":false}}' \
-        "${args[@]}"
+        "$@"
 }
 
 
