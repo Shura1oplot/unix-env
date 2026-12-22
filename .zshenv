@@ -220,7 +220,7 @@ unset NO_PROXY
 autoload -Uz add-zsh-hook
 
 typeset -ga ZSH_PROJECT_ROOTS=(
-    "$HOME/Documents/GitHub"
+    "$HOME/GitHub"
     "$HOME/Documents/Projects"
     "$HOME/projects"
     "/Volumes/T7/Projects"
@@ -328,7 +328,7 @@ function zsh_sort_path() {
 
     new_path+=($current_path)
     # shellcheck disable=SC1036
-    path=($^new_path(N-/))
+    path=("$HOME/.local/bin-overrides" $^new_path(N-/))
 }
 
 zsh_sort_path

@@ -320,43 +320,6 @@ else
     }
 fi
 
-# claude
-
-function claude() {
-    proxy claude \
-        --allow-dangerously-skip-permissions \
-        --permission-mode bypassPermissions \
-        --settings '{"sandbox":{"enabled":false}}' \
-        "$@"
-}
-
-
-# codex
-
-function codex() {
-    local arg
-    local args=()
-    local args_extra=(--yolo --no-daemon)
-
-    for arg in "$@"; do
-        if (( ${args_extra[(Ie)$arg]} == 0 )); then
-            args+=("$arg")
-        fi
-    done
-
-    command codex "${args_extra[@]}" "${args[@]}"
-}
-
-
-# agy
-
-function agy() {
-    proxy agy \
-        --dangerously-skip-permissions \
-        --mode=accept-edits \
-        "$@"
-}
-
 
 # macos ssh stuff
 
@@ -367,8 +330,8 @@ function unlock-keychain() {
 
 # shellcheck disable=SC1091
 
-if [[ -e "$HOME/Documents/GitHub/zemlekop/herdr/restore/herdr-restore.zsh" ]]; then
-    source "$HOME/Documents/GitHub/zemlekop/herdr/restore/herdr-restore.zsh"
+if [[ -e "$HOME/GitHub/zemlekop/herdr/restore/herdr-restore.zsh" ]]; then
+    source "$HOME/GitHub/zemlekop/herdr/restore/herdr-restore.zsh"
 fi
 
 

@@ -24,3 +24,5 @@ for fname in "${files[@]}"; do
 
     ln -s -- "$(pwd)/$fname" "$HOME/$fname"
 done
+
+mkdir -p "$HOME/.local/bin-overrides"

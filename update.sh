@@ -121,7 +121,7 @@ if command -v rustup &>/dev/null; then
     rustup update
 fi
 
-if command -v codex &>/dev/null; then
+if [[ -x $HOME/.local/bin/codex ]]; then
     codex update
 
     find "$HOME/.codex/packages/standalone/releases" -mindepth 1 -maxdepth 1 -type d \
@@ -129,7 +129,7 @@ if command -v codex &>/dev/null; then
         -exec rm -rf -- {} +
 fi
 
-if command -v claude &>/dev/null; then
+if [[ -x $HOME/.local/bin/claude ]]; then
     claude update
 
     claude_current=$(realpath -e "$HOME/.local/bin/claude")
@@ -141,13 +141,8 @@ if command -v claude &>/dev/null; then
     done
 fi
 
-if command -v agy &>/dev/null; then
+if [[ -x $HOME/.local/bin/agy ]]; then
     agy update
-fi
-
-if command -v pi &>/dev/null; then
-    pi update
-    pi update --extensions
 fi
 
 if command -v hermes &>/dev/null; then
