@@ -2,15 +2,20 @@
 
 set -euo pipefail
 
+function user_in_group() (
+    # grep -q can close the pipe before id finishes.
+    set +o pipefail
+
+    # shellcheck disable=SC2337
+    id -nG | grep -qw "$1"
+)
 
 IS_BREW=true
 
 if [[ $(uname) == Linux && $(id -u) != 0 ]]; then
     brew_group=$(stat -c '%G' /home/linuxbrew/.linuxbrew/Cellar)
-
-    if ! id -nG | grep -qw "$brew_group"; then
-        IS_BREW=false
-    fi
+    user_in_group "$brew_group" \
+        || IS_BREW=false
 fi
 
 if [[ $(uname) == Linux ]] \

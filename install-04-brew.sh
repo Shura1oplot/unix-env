@@ -44,7 +44,6 @@ brew install --yes \
     duf dust ncdu \
     yazi sevenzip font-symbols-only-nerd-font \
     just \
-    btop \
     shellcheck shfmt \
     ast-grep \
     glow

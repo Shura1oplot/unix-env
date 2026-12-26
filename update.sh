@@ -9,9 +9,17 @@ THIS_SCRIPT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 source "$THIS_SCRIPT_DIR/.env"
 
 
+function user_in_group() (
+    # grep -q can close the pipe before id finishes.
+    set +o pipefail
+
+    # shellcheck disable=SC2337
+    id -nG | grep -qw "$1"
+)
+
 if [[ $(id -u) == 0 ]] \
-        || id -nG | grep -qw sudo \
-        || id -nG | grep -qw google-sudoers \
+        || user_in_group sudo \
+        || user_in_group google-sudoers \
         || sudo -n true &>/dev/null; then
     IS_SUDOER=true
 else
@@ -23,10 +31,8 @@ IS_BREW=true
 
 if [[ $(uname) == Linux && $(id -u) != 0 ]]; then
     brew_group=$(stat -c '%G' /home/linuxbrew/.linuxbrew/Cellar)
-
-    if ! id -nG | grep -qw "$brew_group"; then
-        IS_BREW=false
-    fi
+    user_in_group "$brew_group" \
+        || IS_BREW=false
 fi
 
 if [[ $(uname) == Linux ]] \
@@ -167,7 +173,7 @@ if command -v agent-browser &>/dev/null; then
     agent_browser_args=
 
     if [[ $(uname) == Linux ]]; then
-        if sudo -n yes; then
+        if sudo -n true; then
             agent_browser_args=--with-deps
         fi
     fi
@@ -181,7 +187,7 @@ fi
 echo "./update.sh done!"
 
 
-echo "./cleanup.sh"
+echo ./cleanup.sh
 echo "sudo docker image prune --all --force"
 echo "sudo docker system prune --all --force"
 echo "sudo shutdown -r now"

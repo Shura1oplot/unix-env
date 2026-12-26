@@ -161,10 +161,12 @@ alias diskmon='while true; do clear; duf -only local; sleep 10; done'
 
 # fnm, Node.js
 
-NODE_VERSION=24
+# Resolve the .zshrc symlink and read only NODE_VERSION into this shell.
+NODE_VERSION=$(source "${${(%):-%x}:A:h}/.env" && print -r -- "$NODE_VERSION")
 
 command -v fnm &>/dev/null \
     && eval "$(fnm env --shell zsh)" \
+    && [[ -n $NODE_VERSION ]] \
     && fnm use "$NODE_VERSION" &>/dev/null \
     || true
 
