@@ -494,6 +494,7 @@ GitHub.sublime-settings
 
 
 *.log
+.firecrawl/
 
 # zemlekop: project-specific
 !.env
