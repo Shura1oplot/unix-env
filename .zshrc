@@ -330,6 +330,13 @@ function unlock-keychain() {
 }
 
 
+# Unity CLI
+
+if [[ -f $HOME/.unity/env ]]; then
+    source "$HOME/.unity/env"
+fi
+
+
 # shellcheck disable=SC1091
 
 if [[ -e "$HOME/GitHub/zemlekop/herdr/restore/herdr-restore.zsh" ]]; then
